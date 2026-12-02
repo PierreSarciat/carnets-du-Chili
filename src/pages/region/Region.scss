@@ -202,7 +202,9 @@
     // la liste n'est jamais modifiée, donc jamais relancée.
     animation: zoomin 10s linear infinite alternate;
 
-    transition: opacity 1.5s ease;
+    transition:
+        opacity 1.5s ease,
+        filter 0.3s ease;
 }
 
 // =======================================
@@ -279,8 +281,30 @@
     text-align: center;
 }
 
-.modal-image-description:hover .modal-description {
-    opacity: 1;
+// =======================================
+// Description et assombrissement
+// =======================================
+
+// Ordinateur : survol de la photo
+@media (hover: hover) and (pointer: fine) {
+
+    .modal-image-description:hover .modal-description {
+        opacity: 1;
+    }
+
+    .modal-image-description:hover .modal-image {
+        filter: brightness(0.45);
+    }
+}
+
+// Mobile et tablette : état piloté par l'opacité inline
+// appliquée à .modal-description dans Region.jsx.
+// Le sélecteur :has() détecte uniquement la description visible.
+@media (max-width: 900px) {
+
+    .modal-image-description:has(.modal-description[style*="opacity: 1"]) .modal-image {
+        filter: brightness(0.45);
+    }
 }
 
 .modal-dots {

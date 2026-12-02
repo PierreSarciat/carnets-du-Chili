@@ -427,8 +427,9 @@ function Region() {
                                             : "modal-image--fade"}`
                                     }
                                 />
-                                {/* Description incrustée : bas droite, au survol */}
 
+                                {/* Description incrustée : masquée par défaut,
+                                    affichée au survol sur ordinateur ou au toucher sur mobile */}
                                 {photos[selectedPhotoIndex].description && (
                                     <p
                                         className="modal-description"
@@ -474,7 +475,7 @@ function Region() {
                             {/* compteur */}
 
                             {/* compteur : traits sur ordinateur,
-    compteur numérique en tablette et mobile */}
+                                compteur numérique en tablette et mobile */}
 
                             <div className="modal-info">
 
