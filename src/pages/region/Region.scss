@@ -292,7 +292,7 @@
         opacity: 1;
     }
 
-    .modal-image-description:hover .modal-image {
+    .modal-image-description:has(.modal-description):hover .modal-image {
         filter: brightness(0.45);
     }
 }
