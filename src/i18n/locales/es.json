@@ -1,0 +1,13 @@
+{
+    "region": {
+        "notFound": "Región no encontrada: {{regionId}}",
+        "previousPhoto": "Foto anterior",
+        "nextPhoto": "Foto siguiente",
+        "closeViewer": "Cerrar el visor",
+        "enterFullscreen": "Mostrar a pantalla completa",
+        "exitFullscreen": "Salir de pantalla completa",
+        "galleryPosition": "Posición en la galería",
+        "showPhoto": "Mostrar la foto {{number}}",
+        "photoFullscreen": "Foto a pantalla completa"
+    }
+}
