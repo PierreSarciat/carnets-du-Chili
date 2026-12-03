@@ -3,6 +3,7 @@ import { useRef, useEffect, useLayoutEffect, useState } from "react";
 
 import "./Navbar.scss";
 import CompassRose from "@assets/icons/rose-des-vents.png";
+import LanguageSwitcher from "@components/LanguageSwitcher/LanguageSwitcher.jsx";
 
 
 export default function Navbar() {
@@ -470,6 +471,7 @@ export default function Navbar() {
                 Navigation
             ================================= */}
 
+
             <nav
                 className={`navbar ${menuOpen ? "is-open" : ""
                     }`}
@@ -536,7 +538,7 @@ export default function Navbar() {
                             TORRES DEL PAINE
                         </NavLink>
                     </li>
-
+                    <LanguageSwitcher />
                 </ul>
 
 
@@ -548,6 +550,8 @@ export default function Navbar() {
                     ref={borderRef}
                     className="navbar-border"
                 />
+
+
 
             </nav>
 
