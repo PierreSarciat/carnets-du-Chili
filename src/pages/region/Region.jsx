@@ -6,19 +6,33 @@ import React, {
 } from "react";
 
 import { useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { BASE_PATH } from "@/config";
-import { regions } from "../../data/regions";
-import Gallery3D from "../../components/Gallery3D/Gallery3D";
+import { regions } from "@/data/regions";
+import regionsEs from "@data/regions-es/index.js";
+import Gallery3D from "@components/Gallery3D/Gallery3D";
 import "./Region.scss";
 
 
 function Region() {
 
     const { regionId } = useParams();
+    const { t, i18n } = useTranslation();
+
     const region = regions.find((r) => r.id === regionId);
 
-    // Extraire `photos` ici, avant de l'utiliser dans les fonctions
+    // Contenu éditorial espagnol, avec repli sur le français
+    const isSpanish = i18n.language?.startsWith("es");
+    const spanishContent = isSpanish ? regionsEs[regionId] : null;
+
     const { name, subtitle, quote, photos = [], background } = region || {};
+
+    const displaySubtitle = spanishContent?.subtitle ?? subtitle;
+    const displayQuote = spanishContent?.quote ?? quote;
+
+    // Description d'une photo : espagnol si disponible, sinon français
+    const getPhotoDescription = (photo) =>
+        spanishContent?.photos?.[photo.id] ?? photo.description;
 
     // Fond dédié si la région en déclare un, sinon fond général
     const backgroundImage = `url("${background
@@ -56,10 +70,8 @@ function Region() {
             );
         };
 
-        // Première mesure
         updateNavbarHeight();
 
-        // Observer les changements de hauteur de la navbar
         const resizeObserver = navbar
             ? new ResizeObserver(updateNavbarHeight)
             : null;
@@ -68,20 +80,11 @@ function Region() {
             resizeObserver.observe(navbar);
         }
 
-        // Écoute des redimensionnements
-        window.addEventListener(
-            'resize',
-            updateNavbarHeight
-        );
+        window.addEventListener('resize', updateNavbarHeight);
 
         return () => {
-
             resizeObserver?.disconnect();
-
-            window.removeEventListener(
-                'resize',
-                updateNavbarHeight
-            );
+            window.removeEventListener('resize', updateNavbarHeight);
         };
 
     }, []);
@@ -98,16 +101,14 @@ function Region() {
 
 
     // =======================================
-    // Première photo de la session de modale :
-    // défilement de haut en bas ; les suivantes : fondu
+    // Première photo de la session de modale
     // =======================================
 
     const [isFirstPhotoShown, setIsFirstPhotoShown] = useState(true);
 
 
     // =======================================
-    // Préchargement des photos voisines :
-    // évite le rectangle noir pendant le fondu
+    // Préchargement des photos voisines
     // =======================================
 
     useEffect(() => {
@@ -129,17 +130,11 @@ function Region() {
 
 
     // =======================================
-    // Référence de l'overlay (élément passé
-    // en plein écran) et état du plein écran
+    // Plein écran
     // =======================================
 
     const overlayRef = useRef(null);
     const [isFullscreen, setIsFullscreen] = useState(false);
-
-
-    // =======================================
-    // Bascule plein écran / fenêtré
-    // =======================================
 
     const toggleFullscreen = () => {
         if (document.fullscreenElement) {
@@ -149,26 +144,15 @@ function Region() {
         }
     };
 
-
-    // =======================================
-    // Suivi de l'état plein écran
-    // =======================================
-
     useEffect(() => {
 
         const onFullscreenChange = () =>
             setIsFullscreen(Boolean(document.fullscreenElement));
 
-        document.addEventListener(
-            "fullscreenchange",
-            onFullscreenChange
-        );
+        document.addEventListener("fullscreenchange", onFullscreenChange);
 
         return () => {
-            document.removeEventListener(
-                "fullscreenchange",
-                onFullscreenChange
-            );
+            document.removeEventListener("fullscreenchange", onFullscreenChange);
         };
 
     }, []);
@@ -200,7 +184,7 @@ function Region() {
     };
 
 
-    // Fonction pour naviguer vers la photo précédente ou suivante
+    // Navigation précédente / suivante
 
     const goToPrevPhoto = () => {
         setIsFirstPhotoShown(false);
@@ -227,7 +211,7 @@ function Region() {
 
         const timeoutId = setTimeout(
             () => setPreviousPhotoIndex(null),
-            1500
+            1800
         );
 
         return () => clearTimeout(timeoutId);
@@ -262,16 +246,14 @@ function Region() {
 
 
     if (!region) {
-        return <div>Région introuvable : {regionId}</div>;
+        return <div>{t("region.notFound", { regionId })}</div>;
     }
 
     // =======================================
     // Navigation tactile : balayage horizontal
-    // (mobile : remplace les flèches)
     // =======================================
 
     const touchStartRef = useRef(null);
-
 
     const handleTouchStart = (e) => {
         touchStartRef.current = {
@@ -279,7 +261,6 @@ function Region() {
             y: e.touches[0].clientY,
         };
     };
-
 
     const handleTouchEnd = (e) => {
 
@@ -292,16 +273,14 @@ function Region() {
 
         touchStartRef.current = null;
 
-        // Mouvement majoritairement vertical : ignoré
         if (Math.abs(deltaX) < Math.abs(deltaY)) return;
 
-        // Balayage trop court : ignoré
         const SWIPE_THRESHOLD = 50;
 
         if (deltaX < -SWIPE_THRESHOLD) {
-            goToNextPhoto();   // balayage vers la gauche : suivante
+            goToNextPhoto();
         } else if (deltaX > SWIPE_THRESHOLD) {
-            goToPrevPhoto();   // balayage vers la droite : précédente
+            goToPrevPhoto();
         }
     };
 
@@ -318,16 +297,16 @@ function Region() {
             <div className='region-container-description'>
 
                 <h1>{name}</h1>
-                <h2>{subtitle}</h2>
+                <h2>{displaySubtitle}</h2>
 
-                {quote && (
+                {displayQuote && (
                     <blockquote className="region-quote">
 
                         <p className="region-quote-text">
-                            « {quote.text} »
+                            « {displayQuote.text} »
 
                             <footer className="region-quote-footer">
-                                — {quote.author}, {quote.source}
+                                — {displayQuote.author}, {displayQuote.source}
                             </footer>
                         </p>
 
@@ -368,7 +347,7 @@ function Region() {
                                 e.stopPropagation();
                                 goToPrevPhoto();
                             }}
-                            aria-label="Photo précédente"
+                            aria-label={t("region.previousPhoto")}
                         >
                             &#10094;
                         </button>
@@ -381,9 +360,8 @@ function Region() {
                             onTouchEnd={handleTouchEnd}
                         >
 
-                            {/* Image en plein écran : superposition sortante / entrante
-                                Aucun key sur le conteneur : React réutilise le nœud de la
-                                photo sortante, qui était l'entrante du rendu précédent */}
+                            {/* Image en plein écran : superposition sortante / entrante */}
+
                             <div
                                 className={
                                     `modal-image-description ${isFirstPhotoShown
@@ -397,10 +375,11 @@ function Region() {
                                 }}
                             >
 
-                                {/* Photo sortante : reste affichée sous l'entrante
-                                    pendant le fondu, puis libérée */}
+                                {/* Photo sortante : même clé que lors de son affichage
+                                    entrant, zoom figé, fondu de sortie */}
                                 {previousPhotoIndex !== null && (
                                     <img
+                                        key={photos[previousPhotoIndex].id}
                                         src={
                                             photos[previousPhotoIndex].fullSrc ||
                                             photos[previousPhotoIndex].previewSrc
@@ -408,6 +387,11 @@ function Region() {
                                         alt=""
                                         aria-hidden="true"
                                         className="modal-image modal-image--outgoing"
+                                        onTransitionEnd={(event) => {
+                                            if (event.propertyName === "opacity") {
+                                                setPreviousPhotoIndex(null);
+                                            }
+                                        }}
                                     />
                                 )}
 
@@ -419,7 +403,7 @@ function Region() {
                                     }
                                     alt={
                                         photos[selectedPhotoIndex].alt ||
-                                        "Photo en plein écran"
+                                        t("region.photoFullscreen")
                                     }
                                     className={
                                         `modal-image ${isFirstPhotoShown
@@ -428,18 +412,12 @@ function Region() {
                                     }
                                 />
 
-                                {/* Description incrustée : masquée par défaut,
-                                    affichée au survol sur ordinateur ou au toucher sur mobile */}
-                                {photos[selectedPhotoIndex].description && (
-                                    <p
-                                        className="modal-description"
-                                        style={
-                                            window.matchMedia("(max-width: 900px)").matches
-                                                ? { opacity: isDescriptionVisible ? 1 : 0 }
-                                                : undefined
-                                        }
-                                    >
-                                        {photos[selectedPhotoIndex].description}
+                                {/* Description incrustée : bas droite, au survol
+                                    (ordinateur) ou à l'appui (mobile) */}
+
+                                {getPhotoDescription(photos[selectedPhotoIndex]) && (
+                                    <p className="modal-description">
+                                        {getPhotoDescription(photos[selectedPhotoIndex])}
                                     </p>
                                 )}
                             </div>
@@ -455,8 +433,8 @@ function Region() {
                                 }}
                                 aria-label={
                                     isFullscreen
-                                        ? "Quitter le plein écran"
-                                        : "Afficher en plein écran"
+                                        ? t("region.exitFullscreen")
+                                        : t("region.enterFullscreen")
                                 }
                             />
 
@@ -469,17 +447,13 @@ function Region() {
                                     e.stopPropagation();
                                     closeModal();
                                 }}
-                                aria-label="Fermer la visionneuse"
+                                aria-label={t("region.closeViewer")}
                             />
-
-                            {/* compteur */}
 
                             {/* compteur : traits sur ordinateur,
                                 compteur numérique en tablette et mobile */}
 
                             <div className="modal-info">
-
-                                {/* Compteur numérique (visible en dessous de 900px) */}
 
                                 <div
                                     className="modal-counter"
@@ -488,12 +462,10 @@ function Region() {
                                     {selectedPhotoIndex + 1} / {photos.length}
                                 </div>
 
-                                {/* Traits (visibles au-dessus de 900px) */}
-
                                 <div
                                     className="modal-dots"
                                     role="group"
-                                    aria-label="Position dans la galerie"
+                                    aria-label={t("region.galleryPosition")}
                                 >
                                     {photos.map((photo, index) => (
                                         <button
@@ -505,7 +477,7 @@ function Region() {
                                                     : "modal-dash"
                                             }
                                             onClick={() => selectPhoto(index)}
-                                            aria-label={`Afficher la photo ${index + 1}`}
+                                            aria-label={t("region.showPhoto", { number: index + 1 })}
                                             aria-current={
                                                 index === selectedPhotoIndex ? "true" : undefined
                                             }
@@ -527,7 +499,7 @@ function Region() {
                                 e.stopPropagation();
                                 goToNextPhoto();
                             }}
-                            aria-label="Photo suivante"
+                            aria-label={t("region.nextPhoto")}
                         >
                             &#10095;
                         </button>
