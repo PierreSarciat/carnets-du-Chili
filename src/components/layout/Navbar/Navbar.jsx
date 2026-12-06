@@ -1,12 +1,14 @@
 import { NavLink, useLocation } from "react-router-dom";
 import { useRef, useEffect, useLayoutEffect, useState } from "react";
-
+import { useTranslation } from "react-i18next";
 import "./Navbar.scss";
 import CompassRose from "@assets/icons/rose-des-vents.png";
 import LanguageSwitcher from "@components/LanguageSwitcher/LanguageSwitcher.jsx";
 
 
 export default function Navbar() {
+
+    const { t } = useTranslation();
 
     // =======================================
     // Route actuelle
@@ -428,11 +430,9 @@ export default function Navbar() {
 
                 <div className="logo-texte">
 
-                    <h1>CHILI</h1>
+                    <h1>{t("navbar.title")}</h1>
 
-                    <p>
-                        Terres de contrastes
-                    </p>
+                    <p>{t("navbar.tagline")}</p>
 
                 </div>
 
@@ -481,64 +481,57 @@ export default function Navbar() {
                 <ul className="navbar-links">
 
                     <li>
-                        <NavLink
-                            to="/"
-                            end
-                            onClick={cancelHomeIntro}
-                        >
-                            ACCUEIL
+                        <NavLink to="/" end onClick={cancelHomeIntro}>
+                            {t("navbar.home")}
                         </NavLink>
                     </li>
-
 
                     <li>
                         <NavLink to="/galerie">
-                            GALERIE
+                            {t("navbar.gallery")}
                         </NavLink>
                     </li>
-
 
                     <li>
                         <NavLink to="/region/santiago">
-                            SANTIAGO DE CHILE
+                            {t("navbar.santiago")}
                         </NavLink>
                     </li>
-
 
                     <li>
                         <NavLink to="/region/chiloe">
-                            CHILOÉ
+                            {t("navbar.chiloe")}
                         </NavLink>
                     </li>
-
 
                     <li>
                         <NavLink to="/region/patagonie">
-                            PATAGONIE
+                            {t("navbar.patagonia")}
                         </NavLink>
                     </li>
-
 
                     <li>
                         <NavLink to="/region/puertowilliams">
-                            PUERTO WILLIAMS
+                            {t("navbar.puertoWilliams")}
                         </NavLink>
                     </li>
-
 
                     <li>
                         <NavLink to="/region/puntarenas">
-                            PUNTA ARENAS
+                            {t("navbar.puntaArenas")}
                         </NavLink>
                     </li>
-
 
                     <li>
                         <NavLink to="/region/torresdelpaine">
-                            TORRES DEL PAINE
+                            {t("navbar.torresDelPaine")}
                         </NavLink>
                     </li>
-                    <LanguageSwitcher />
+
+                    <li className="language-switcher-item">
+                        <LanguageSwitcher />
+                    </li>
+
                 </ul>
 
 

@@ -9,5 +9,18 @@
         "galleryPosition": "Posición en la galería",
         "showPhoto": "Mostrar la foto {{number}}",
         "photoFullscreen": "Foto a pantalla completa"
+    },
+    "navbar": {
+        "title": "Chile",
+        "home": "INICIO",
+        "gallery": "GALERÍA",
+        "santiago": "SANTIAGO DE CHILE",
+        "chiloe": "CHILOÉ",
+        "patagonia": "PATAGONIA",
+        "puertoWilliams": "PUERTO WILLIAMS",
+        "puntaArenas": "PUNTA ARENAS",
+        "torresDelPaine": "TORRES DEL PAINE",
+        "language": "Idioma",
+        "tagline": "Tierra de contrastes"
     }
 }
