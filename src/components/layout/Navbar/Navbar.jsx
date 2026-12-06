@@ -529,9 +529,9 @@ export default function Navbar() {
                     </li>
 
                     <li className="language-switcher-item">
-                        <LanguageSwitcher />
-                    </li>
 
+                    </li>
+                    <LanguageSwitcher />
                 </ul>
 
 
