@@ -1,4 +1,10 @@
 {
+    "home": {
+        "title": "CARNETS DU CHILI",
+        "description1": "Sur plus de 4 300 kilomètres, le Chili déploie une symphonie de paysages à couper le souffle : déserts arides, fjords mystérieux, volcans majestueux et steppes infinies du Sud.",
+        "description2": "Du désert d'Atacama, l'un des plus secs au monde, à la Terre de Feu, en passant par la cordillère des Andes et l'île enchantée de Chiloé, ce pays austral incarne l'eau, le feu et la glace dans une harmonie parfaite.",
+        "description3": "Sa géographie, d'une singularité envoûtante, semble tout droit sortie de l'imagination d'un artiste qui aurait cédé aux élans les plus fous de sa créativité."
+    },
     "region": {
         "notFound": "Région introuvable : {{regionId}}",
         "previousPhoto": "Photo précédente",
@@ -22,5 +28,51 @@
         "torresDelPaine": "TORRES DEL PAINE",
         "language": "Langue",
         "tagline": "Terres de contrastes"
+    },
+    "map": {
+        "roseAlt": "Rose des vents",
+        "chileMapAlt": "Carte du Chili",
+        "card": {
+            "exploreRegion": "Explorer la région",
+            "mapIcon": "Icône carte"
+        },
+        "regions": {
+            "santiago": {
+                "name": "Santiago de Chile",
+                "title": "Santiago de Chile",
+                "description": "Entre horizon urbain et relief andin, capitale et principal centre urbain du Chili, Santiago s’étend entre la majestueuse cordillère des Andes à l’est et la cordillère de la Costa à l’ouest.",
+                "photoAlt": "Santiago"
+            },
+            "chiloe": {
+                "name": "Chiloé",
+                "title": "Chiloé",
+                "description": "Ancré au sud-ouest du Chili, Chiloé est un monde à part. Au milieu de fjords verdoyants, l'archipel préserve une culture unique, où les récits du Caleuche tissent une toile envoûtante.",
+                "photoAlt": "Chiloé"
+            },
+            "patagonia": {
+                "name": "Patagonie",
+                "title": "Patagonie",
+                "description": "Le grand souffle du Sud : la Patagonie s'étend de l'estuaire de Reloncaví au cap Horn. Véritable continent rude et sauvage, jalonné de parcs nationaux, sa côte est un dédale d'îles et de fjords.",
+                "photoAlt": "Patagonie"
+            },
+            "puertoWilliams": {
+                "name": "Puerto Williams",
+                "title": "Puerto Williams",
+                "description": "Ville la plus australe du globe, Puerto Williams est la porte des paysages de l'Antarctique et du cap Horn. Son ambiance unique mêle isolement, culture maritime et panoramas grandioses.",
+                "photoAlt": "Puerto Williams"
+            },
+            "torresDelPaine": {
+                "name": "Torres del Paine",
+                "title": "TORRES DEL PAINE",
+                "description": "Célèbre pour ses tours de granit impressionnantes, ce parc national de l'UNESCO recèle des glaciers grandioses, des rivières d'un bleu étincelant et une faune sauvage exceptionnelle.",
+                "photoAlt": "Torres del Paine"
+            },
+            "puntaArenas": {
+                "name": "Punta Arenas",
+                "title": "Punta Arenas",
+                "description": "Ville la plus peuplée et cosmopolite du sud de la Patagonie, Punta Arenas s'ouvre sur le détroit de Magellan. Elle est l'un des principaux points de départ des expéditions australes.",
+                "photoAlt": "Punta Arenas"
+            }
+        }
     }
 }

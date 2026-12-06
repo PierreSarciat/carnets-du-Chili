@@ -1,4 +1,10 @@
 {
+    "home": {
+        "title": "CUADERNOS DE CHILE",
+        "description1": "A lo largo de más de 4.300 kilómetros, Chile despliega una sinfonía de paisajes impresionantes: desiertos áridos, fiordos misteriosos, majestuosos volcanes y extensas estepas del sur.",
+        "description2": "Desde el desierto de Atacama, uno de los más áridos del mundo, hasta Tierra del Fuego, pasando por la cordillera de los Andes y la encantadora isla de Chiloé, este país austral encarna el agua, el fuego y el hielo en perfecta armonía.",
+        "description3": "Su geografía, de una singularidad cautivadora, parece surgir de la imaginación de un artista que hubiera dado rienda suelta a los impulsos más audaces de su creatividad."
+    },
     "region": {
         "notFound": "Región no encontrada: {{regionId}}",
         "previousPhoto": "Foto anterior",
@@ -22,5 +28,51 @@
         "torresDelPaine": "TORRES DEL PAINE",
         "language": "Idioma",
         "tagline": "Tierra de contrastes"
+    },
+    "map": {
+        "roseAlt": "Rosa de los vientos",
+        "chileMapAlt": "Mapa de Chile",
+        "card": {
+            "exploreRegion": "Explorar la región",
+            "mapIcon": "Icono del mapa"
+        },
+        "regions": {
+            "santiago": {
+                "name": "Santiago de Chile",
+                "title": "Santiago de Chile",
+                "description": "Entre el horizonte urbano y el relieve andino, Santiago, capital y principal centro urbano de Chile, se extiende entre la majestuosa cordillera de los Andes al este y la cordillera de la Costa al oeste.",
+                "photoAlt": "Santiago"
+            },
+            "chiloe": {
+                "name": "Chiloé",
+                "title": "Chiloé",
+                "description": "Anclado en el suroeste de Chile, Chiloé es un mundo aparte. En medio de fiordos verdes, el archipiélago conserva una cultura única, donde las leyendas del Caleuche tejen una trama fascinante.",
+                "photoAlt": "Chiloé"
+            },
+            "patagonia": {
+                "name": "Patagonia",
+                "title": "Patagonia",
+                "description": "El gran aliento del sur: la Patagonia se extiende desde el estuario de Reloncaví hasta el cabo de Hornos. Un territorio agreste y salvaje, salpicado de parques nacionales, cuya costa forma un laberinto de islas y fiordos.",
+                "photoAlt": "Patagonia"
+            },
+            "puertoWilliams": {
+                "name": "Puerto Williams",
+                "title": "Puerto Williams",
+                "description": "La ciudad más austral del mundo, Puerto Williams es la puerta de entrada a los paisajes de la Antártida y del cabo de Hornos. Su ambiente único combina aislamiento, cultura marítima y panoramas grandiosos.",
+                "photoAlt": "Puerto Williams"
+            },
+            "torresDelPaine": {
+                "name": "Torres del Paine",
+                "title": "TORRES DEL PAINE",
+                "description": "Famoso por sus impresionantes torres de granito, este parque nacional declarado Patrimonio de la Humanidad por la UNESCO alberga majestuosos glaciares, ríos de un azul resplandeciente y una fauna salvaje excepcional.",
+                "photoAlt": "Torres del Paine"
+            },
+            "puntaArenas": {
+                "name": "Punta Arenas",
+                "title": "Punta Arenas",
+                "description": "La ciudad más poblada y cosmopolita del sur de la Patagonia, Punta Arenas se abre al estrecho de Magallanes. Es uno de los principales puntos de partida de las expediciones australes.",
+                "photoAlt": "Punta Arenas"
+            }
+        }
     }
 }

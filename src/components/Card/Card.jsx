@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 import './Card.scss';
 
@@ -11,6 +12,8 @@ const Card = ({
     descriptionRef,
     className = '',
 }) => {
+
+    const { t } = useTranslation();
 
     // Photo précédente, conservée le temps de l'animation de sortie
     const [outgoingPhoto, setOutgoingPhoto] = useState(null);
@@ -75,7 +78,7 @@ const Card = ({
                                 className="card_link"
                             >
                                 <h3>
-                                    Explorer la région
+                                    {t('map.card.exploreRegion')}
                                 </h3>
                             </NavLink>
 
@@ -127,7 +130,7 @@ const Card = ({
 
                             <Carte
                                 className="card_logo__icon"
-                                aria-label="Icône carte"
+                                aria-label={t('map.card.mapIcon')}
                             />
 
                         </div>

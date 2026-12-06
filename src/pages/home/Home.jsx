@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { InteractiveMap } from '@/components/map/InteractiveMap';
 import BorderWithDot from '@components/BorderWithDot/BorderWithDot';
 import Card from '@components/Card/Card';
@@ -7,6 +8,9 @@ import './Home.scss';
 
 
 function Home() {
+
+    const { t } = useTranslation();
+
 
     // =======================================
     // États
@@ -158,8 +162,8 @@ function Home() {
                 >
 
                     <TypewriterTitle
-                        text="CARNETS DU CHILI"
-                        skip={introCancelled}
+                        text={t("home.title")}
+                        skip={introCancelled || titleDone}
                         onComplete={() => setTitleDone(true)}
                     />
 
@@ -168,17 +172,11 @@ function Home() {
                         className={titleDone ? 'is-visible' : ''}
                     />
 
-                    <p>
-                        Sur plus de 4 300 kilomètres, le Chili déploie une symphonie de paysages à couper le souffle : déserts arides, fjords mystérieux, volcans majestueux et steppes infinies du Sud.
-                    </p>
+                    <p>{t("home.description1")}</p>
 
-                    <p>
-                        Du désert d'Atacama, l'un des plus secs au monde, à la Terre de Feu, en passant par la cordillère des Andes et l'île enchantée de Chiloé, ce pays austral incarne l'eau, le feu et la glace dans une harmonie parfaite.
-                    </p>
+                    <p>{t("home.description2")}</p>
 
-                    <p>
-                        Sa géographie, d'une singularité envoûtante, semble tout droit sortie de l'imagination d'un artiste qui aurait cédé aux élans les plus fous de sa créativité.
-                    </p>
+                    <p>{t("home.description3")}</p>
 
                     <BorderWithDot className="animation-fade-blur-in" variant="home" />
 
