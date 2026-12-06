@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import './InteractiveMap.scss';
 import { RegionLabel } from '@components/RegionLabel/RegionLabel';
 import chileMap from '@assets/images/chile-map/chile-map.svg';
@@ -8,8 +9,12 @@ import { BASE_PATH } from '@/config';
 
 export function InteractiveMap({ onRegionHover }) {
 
+    const { t } = useTranslation();
 
-    // Références   
+
+    // =======================================
+    // Références
+    // =======================================
 
     const containerRef = useRef(null);
     const imageRef = useRef(null);
@@ -20,7 +25,9 @@ export function InteractiveMap({ onRegionHover }) {
 
 
 
-    // Détection mobile   
+    // =======================================
+    // Détection mobile
+    // =======================================
 
     const [isMobile, setIsMobile] = useState(
         window.innerWidth <= 1200
@@ -54,8 +61,9 @@ export function InteractiveMap({ onRegionHover }) {
 
 
 
+    // =======================================
     // Scroll vers la card (mode click)
-
+    // =======================================
 
     const scrollToCard = () => {
 
@@ -71,8 +79,9 @@ export function InteractiveMap({ onRegionHover }) {
 
 
 
+    // =======================================
     // Gestion du survol des régions
-
+    // =======================================
 
     const handleRegionHover = (region) => {
         lastRegionRef.current = region;
@@ -87,20 +96,24 @@ export function InteractiveMap({ onRegionHover }) {
     };
 
 
+
+    // =======================================
     // Positions des points d'ancrage
+    // =======================================
 
     const [anchorPositions, setAnchorPositions] =
         useState({});
 
 
+    // =======================================
     // Données des régions
-
+    // =======================================
 
     const regions = [
 
         {
             id: 'santiago',
-            name: 'Santiago de Chile',
+            name: t('map.regions.santiago.name'),
 
             // Position du label
             x: 79,
@@ -111,20 +124,19 @@ export function InteractiveMap({ onRegionHover }) {
             anchorX: 52,
             anchorY: 40,
 
-            title: 'Santiago de Chile',
-            description:
-                "Entre horizon urbain et relief andin, capitale et principal centre urbain du Chili, Santiago s’étend entre la majestueuse cordillère des Andes à l’est et la cordillère de la Costa à l’ouest.",
+            title: t('map.regions.santiago.title'),
+            description: t('map.regions.santiago.description'),
 
             photo_home: {
                 previewSrc:
                     `${BASE_PATH}assets/images/santiago/thumb/Gran-Torre-Santiago.webp`,
-                alt: 'Santiago',
+                alt: t('map.regions.santiago.photoAlt'),
             },
         },
 
         {
             id: 'chiloe',
-            name: 'Chiloé',
+            name: t('map.regions.chiloe.name'),
 
             // Position du label
             x: 69,
@@ -135,21 +147,20 @@ export function InteractiveMap({ onRegionHover }) {
             anchorX: 23,
             anchorY: 65,
 
-            title: 'Chiloé',
+            title: t('map.regions.chiloe.title'),
 
-            description:
-                " Ancré au sud-ouest du Chili, Chiloé est un monde à part. Au milieu de fjords verdoyants,  l'archipel préserve une culture unique, où les récits du Caleuche tissent une toile envoûtante.",
+            description: t('map.regions.chiloe.description'),
 
             photo_home: {
                 previewSrc:
                     `${BASE_PATH}assets/images/chiloe/thumb/CHILOE_14.webp`,
-                alt: 'CHILOÉ',
+                alt: t('map.regions.chiloe.photoAlt'),
             },
         },
 
         {
             id: 'patagonie',
-            name: 'Patagonie',
+            name: t('map.regions.patagonia.name'),
 
             // Position du label
             x: 72,
@@ -159,21 +170,20 @@ export function InteractiveMap({ onRegionHover }) {
             anchorX: 35,
             anchorY: 10,
 
-            title: 'Patagonie',
+            title: t('map.regions.patagonia.title'),
 
-            description:
-                " Le grand souffle du Sud: la Patagonie s'étend de l'estuaire de Reloncaví au cap Horn. Véritable continent rude et sauvage, jalonné de parcs nationaux, sa côte est un dédale d'îles et de fjords.",
+            description: t('map.regions.patagonia.description'),
 
             photo_home: {
                 previewSrc:
                     `${BASE_PATH}assets/images/patagonie/thumb/PATAGONIE_50.webp`,
-                alt: 'Patagonie',
+                alt: t('map.regions.patagonia.photoAlt'),
             },
         },
 
         {
             id: 'puertowilliams',
-            name: 'Puerto Williams',
+            name: t('map.regions.puertoWilliams.name'),
 
             // Position du label
             x: 77,
@@ -183,21 +193,20 @@ export function InteractiveMap({ onRegionHover }) {
             anchorX: 85,
             anchorY: 100,
 
-            title: 'Puerto Williams',
+            title: t('map.regions.puertoWilliams.title'),
 
-            description:
-                "Ville la plus australe du globe, Puerto Williams est la porte des paysages de l'Antarctique et du cap Horn. Son ambiance unique mêle isolement, culture maritime et panoramas grandioses.",
+            description: t('map.regions.puertoWilliams.description'),
 
             photo_home: {
                 previewSrc:
                     `${BASE_PATH}assets/images/puertowilliams/thumb/PUERTO_WILLIAMS_8.webp`,
-                alt: 'Puerto Williams',
+                alt: t('map.regions.puertoWilliams.photoAlt'),
             },
         },
 
         {
             id: 'torresdelpaine',
-            name: 'Torres del Paine',
+            name: t('map.regions.torresDelPaine.name'),
 
             // Position du label
             x: 77,
@@ -207,21 +216,20 @@ export function InteractiveMap({ onRegionHover }) {
             anchorX: 37,
             anchorY: 200,
 
-            title: 'TORRES DEL PAINE',
+            title: t('map.regions.torresDelPaine.title'),
 
-            description:
-                "Célèbre pour ses tours de granit impressionnantes, ce parc national de l'UNESCO recèle des glaciers grandioses, des rivières d'un bleu étincelant et une faune sauvage exceptionnelle.",
+            description: t('map.regions.torresDelPaine.description'),
 
             photo_home: {
                 previewSrc:
                     `${BASE_PATH}assets/images/torresdelpaine/thumb/TORRES_DEL_PAINE_2.webp`,
-                alt: 'TORRES DEL PAINE',
+                alt: t('map.regions.torresDelPaine.photoAlt'),
             },
         },
 
         {
             id: 'puntarenas',
-            name: 'Punta Arenas',
+            name: t('map.regions.puntaArenas.name'),
 
             // Position du label
             x: 75,
@@ -232,15 +240,14 @@ export function InteractiveMap({ onRegionHover }) {
             anchorX: 50,
             anchorY: 40,
 
-            title: 'Punta Arenas',
+            title: t('map.regions.puntaArenas.title'),
 
-            description:
-                "Ville la plus peuplée et cosmopolite du sud de la Patagonie, Punta Arenas s'ouvre sur le détroit de Magellan. Elle est l'un des principaux points de départ des expéditions australes. ",
+            description: t('map.regions.puntaArenas.description'),
 
             photo_home: {
                 previewSrc:
                     `${BASE_PATH}assets/images/punta_arenas/thumb/punta_arenas_3.webp`,
-                alt: 'Punta Arenas',
+                alt: t('map.regions.puntaArenas.photoAlt'),
             },
         },
 
@@ -248,7 +255,9 @@ export function InteractiveMap({ onRegionHover }) {
 
 
 
+    // =======================================
     // Calcul des positions réelles des points
+    // =======================================
 
     useEffect(() => {
 
@@ -322,6 +331,10 @@ export function InteractiveMap({ onRegionHover }) {
 
 
 
+    // =======================================
+    // Rendu
+    // =======================================
+
     return (
 
         <div
@@ -333,7 +346,7 @@ export function InteractiveMap({ onRegionHover }) {
 
             <img
                 src={roseDesVents}
-                alt="Rose des vents"
+                alt={t('map.roseAlt')}
                 className="rose-des-vents"
             />
 
@@ -343,7 +356,7 @@ export function InteractiveMap({ onRegionHover }) {
             <img
                 ref={imageRef}
                 src={chileMap}
-                alt="Carte du Chili"
+                alt={t('map.chileMapAlt')}
                 className="chile-map-image"
             />
 
