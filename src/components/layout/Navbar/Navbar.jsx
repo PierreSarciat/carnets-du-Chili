@@ -527,12 +527,13 @@ export default function Navbar() {
                             {t("navbar.torresDelPaine")}
                         </NavLink>
                     </li>
-
-                    <li className="language-switcher-item">
-
-                    </li>
                     <LanguageSwitcher />
                 </ul>
+
+
+
+
+
 
 
                 {/* =================================

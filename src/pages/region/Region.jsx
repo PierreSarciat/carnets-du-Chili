@@ -416,10 +416,18 @@ function Region() {
                                     (ordinateur) ou à l'appui (mobile) */}
 
                                 {getPhotoDescription(photos[selectedPhotoIndex]) && (
-                                    <p className="modal-description">
+                                    <p
+                                        className="modal-description"
+                                        style={
+                                            window.matchMedia("(max-width: 900px)").matches
+                                                ? { opacity: isDescriptionVisible ? 1 : 0 }
+                                                : undefined
+                                        }
+                                    >
                                         {getPhotoDescription(photos[selectedPhotoIndex])}
                                     </p>
                                 )}
+
                             </div>
 
                             {/* Bouton plein écran */}
