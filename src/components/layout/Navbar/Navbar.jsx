@@ -4,6 +4,10 @@ import { useTranslation } from "react-i18next";
 import "./Navbar.scss";
 import CompassRose from "@assets/icons/rose-des-vents.png";
 import LanguageSwitcher from "@components/LanguageSwitcher/LanguageSwitcher.jsx";
+import {
+    hasHomeIntroPlayed,
+    markHomeIntroPlayed
+} from "@/pages/Home/homeIntroState.js";
 
 
 export default function Navbar() {
@@ -25,9 +29,12 @@ export default function Navbar() {
 
     const [menuOpen, setMenuOpen] = useState(false);
 
+    // Montage immédiat si l'intro a déjà été jouée
+    // dans la session (retour arrière notamment)
     const [navbarMounted, setNavbarMounted] = useState(() =>
         location.pathname !== "/" ||
-        window.matchMedia("(max-width: 1050px)").matches
+        window.matchMedia("(max-width: 1050px)").matches ||
+        hasHomeIntroPlayed()
     );
 
     // =======================================
@@ -37,7 +44,7 @@ export default function Navbar() {
 
     const [playReveal, setPlayReveal] = useState(() =>
         location.pathname === "/" &&
-        sessionStorage.getItem("skip-home-intro") !== "true"
+        !hasHomeIntroPlayed()
     );
 
     // =======================================
@@ -69,11 +76,9 @@ export default function Navbar() {
 
     const cancelHomeIntro = () => {
 
-        // Cas navigation depuis une autre page
-        sessionStorage.setItem(
-            "skip-home-intro",
-            "true"
-        );
+        // L'intro est marquée comme jouée pour
+        // toute la session de navigation
+        markHomeIntroPlayed();
 
         // Cas clic déjà sur l'accueil
         window.dispatchEvent(
@@ -91,6 +96,8 @@ export default function Navbar() {
     const borderRef = useRef(null);
 
     const borderInitializedRef = useRef(false);
+
+    const previousPathnameRef = useRef(location.pathname);
 
 
     // =======================================
@@ -117,11 +124,14 @@ export default function Navbar() {
 
         if (!navbarMounted) {
 
-            // Page régionale ou autre route
-            if (location.pathname !== "/") {
+            // Page régionale, autre route,
+            // ou intro déjà jouée dans la session
+            if (
+                location.pathname !== "/" ||
+                hasHomeIntroPlayed()
+            ) {
 
                 setNavbarMounted(true);
-
             }
 
             // Format mobile
@@ -192,15 +202,38 @@ export default function Navbar() {
     // =======================================
     // Mise à jour de l'animation selon la route
     // Joue uniquement à la première arrivée sur
-    // l'accueil de la session (drapeau absent)
+    // l'accueil de la session
     // =======================================
 
-    useEffect(() => {
+    useLayoutEffect(() => {
+
+        const previousPathname = previousPathnameRef.current;
+
+        // Dès que l'on quitte l'accueil, l'introduction est considérée
+        // comme jouée. Le marqueur survit au retour via l'historique.
+        if (
+            previousPathname === "/" &&
+            location.pathname !== "/"
+        ) {
+            markHomeIntroPlayed();
+        }
+
+        previousPathnameRef.current = location.pathname;
+
+        const introAlreadyPlayed = hasHomeIntroPlayed();
 
         setPlayReveal(
             location.pathname === "/" &&
-            sessionStorage.getItem("skip-home-intro") !== "true"
+            !introAlreadyPlayed
         );
+
+        // Au retour sur l'accueil, afficher aussi la navbar immédiatement.
+        if (
+            location.pathname === "/" &&
+            introAlreadyPlayed
+        ) {
+            setNavbarMounted(true);
+        }
 
     }, [location.pathname]);
 

@@ -5,6 +5,8 @@ import BorderWithDot from '@components/BorderWithDot/BorderWithDot';
 import Card from '@components/Card/Card';
 import TypewriterTitle from "@/components/Animation/TypewriterTitle";
 import './Home.scss';
+import { hasHomeIntroPlayed } from "@/pages/Home/homeIntroState.js";
+
 
 
 function Home() {
@@ -18,18 +20,14 @@ function Home() {
 
     const [activeRegion, setActiveRegion] = useState(null);
 
-    const [titleDone, setTitleDone] = useState(false);
+    // L'intro est désactivée si elle a déjà été jouée
+    // avant de quitter l'accueil.
+    const [introCancelled, setIntroCancelled] = useState(() =>
+        hasHomeIntroPlayed()
+    );
 
-    // Annulation de l'intro si demandée
-    // depuis la navbar
-
-    const [introCancelled, setIntroCancelled] =
-        useState(
-            () =>
-                sessionStorage.getItem('skip-home-intro')
-                === 'true'
-        );
-
+    // À l'affichage direct, le titre est déjà terminé
+    const [titleDone, setTitleDone] = useState(introCancelled);
 
 
     // =======================================
@@ -121,14 +119,6 @@ function Home() {
             window.removeEventListener(
                 'home:cancel-intro',
                 handleCancel
-            );
-
-            // L'indicateur ne survit pas
-            // à la visite de la page :
-            // un chargement ultérieur
-            // rejouera l'animation
-            sessionStorage.removeItem(
-                'skip-home-intro'
             );
         };
 
