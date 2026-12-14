@@ -52,14 +52,31 @@ const PHOTO_HEIGHT = 3.5;
 
 // Paramètres de l'ombre projetée derrière chaque photo :
 // dépassement du plan d'ombre autour de la photo,
-// décalage de l'ombre (x, y), retrait en profondeur,
+// décalage de l'ombre (x, y), retrait en profondeur
+// (négatif : derrière la photo, dont la face avant
+// pointe désormais vers l'extérieur du cercle),
 // et intensité (opacité).
 
 const SHADOW_MARGIN = 0.1;
 const SHADOW_OFFSET_X = 0.05;
 const SHADOW_OFFSET_Y = -0.07;
-const SHADOW_OFFSET_Z = 0.5;
+const SHADOW_OFFSET_Z = -0.5;
 const SHADOW_OPACITY = 0.08;
+
+// Opacité des photos vues de dos (côté opposé
+// de la galerie) : leur envers est visible en
+// transparence, atténué pour signaler qu'il
+// s'agit du verso.
+
+const BACK_SIDE_OPACITY = 0.5;
+
+
+// Vecteurs temporaires réutilisés à chaque
+// image pour éviter les allocations inutiles.
+
+const tempNormal = new THREE.Vector3();
+
+const tempToCamera = new THREE.Vector3();
 
 
 /* =========================================================
@@ -127,6 +144,12 @@ function Photo3D({
     const groupRef = useRef(null);
     const materialRef = useRef(null);
 
+    // Accès à la caméra, utilisée pour
+    // déterminer si la photo est vue de face
+    // ou de dos.
+
+    const { camera } = useThree();
+
 
     // =======================================
     // Texture
@@ -162,11 +185,18 @@ function Photo3D({
 
 
     // =======================================
-    // Orientation vers le centre
+    // Orientation de la photo
+
+    // La face avant est tournée vers l'EXTÉRIEUR
+    // du cercle, c'est-à-dire vers l'observateur
+    // lorsque la photo se trouve devant lui.
+    // (photoAngle + Math.PI la tournerait vers le
+    // centre : les photos de face présentaient
+    // alors leur envers, comme vues par transparence.)
     // =======================================
 
     const targetRotationY =
-        photoAngle + Math.PI;
+        photoAngle;
 
 
     // =======================================
@@ -271,6 +301,32 @@ function Photo3D({
 
 
         // -----------------------------------
+        // Orientation par rapport à la caméra
+
+        // La normale de la face avant pointe vers
+        // l'extérieur du cercle. Si elle s'éloigne
+        // de l'observateur, la photo est vue de dos :
+        // son opacité est réduite pour distinguer
+        // clairement le verso.
+        // -----------------------------------
+
+        tempNormal.set(
+            Math.sin(photoAngle),
+            0,
+            Math.cos(photoAngle)
+        );
+
+        tempToCamera
+            .copy(camera.position)
+            .sub(group.position);
+
+        const opacityTarget =
+            tempNormal.dot(tempToCamera) >= 0
+                ? targetOpacity
+                : BACK_SIDE_OPACITY;
+
+
+        // -----------------------------------
         // Opacité de la photo
         // -----------------------------------
 
@@ -278,7 +334,7 @@ function Photo3D({
 
             materialRef.current.opacity +=
                 (
-                    targetOpacity -
+                    opacityTarget -
                     materialRef.current.opacity
                 ) * interpolation;
         }
